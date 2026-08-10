@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stranger Forest</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+
+<body>
+  <div class="preintro">
+  </div>
+  <div class="intro hideme">
+    <h1 class="logo red-stroke-shadow">
+      <span class="transparent-text">S</span>
+      <span class="transparent-text">t</span>
+      <span class="transparent-text">r</span>
+      <span class="transparent-text">a</span>
+      <span class="transparent-text">n</span>
+      <span class="transparent-text">g</span>
+      <span class="transparent-text">e</span>
+      <span class="transparent-text">r</span>
+      <span class="transparent-text">&nbsp;&nbsp;</span>
+      <span class="transparent-text">F</span>
+      <span class="transparent-text">o</span>
+      <span class="transparent-text">r</span>
+      <span class="transparent-text">e</span>
+      <span class="transparent-text">s</span>
+      <span class="transparent-text">t</span>
+    </h1>
+  </div>
+  <div class="lobby hideme">
+    <menu>
+      <div class="squad">
+        <div class="squad-full">
+          <div class="squad-top-row"></div>
+          <div class="squad-full-col">
+            <div class="squad-person" data-id="">
+              <div class="squad-person-name"></div>
+              <div class="squad-person-ava"></div>
+              <div class="squad-person-state"></div>
+            </div>
+            <div class="squad-person"></div>
+            <div class="squad-person"></div>
+            <div class="squad-person"></div>
+          </div>
+        </div>
+      </div>
+      <button class="start" onclick="main()">
+        <img class="start--keycap" src="./assets/imgs/ui/letsplay.png">
+      </button>
+      <button class="settings-for-new-game" onclick="settings()" title="Настройки игры">
+        <img class="settings-for-new-game--gear" src="./assets/imgs/ui/gear-steel.png">
+      </button>
+      <button class="sound-button">
+        <div class="sound-button--casette">
+          <input type="range" id="uivolumerange" min="0" max="100" step="1" value="20" title="Громкость фоновой музыки"
+            oninput="audioOST.volume = uivolumerange.value / 100">
+          <!-- <output id="uivolumeresult">50</output> -->
+          <input type="checkbox" id="uimicrophone" title="Не работает, залило водой." disabled>
+        </div>
+      </button>
+      <button class="about-game" onclick="showHELP()">
+        <img class="about-game--armydogtag" src="./assets/imgs/ui/about-steel.png">
+      </button>
+      <!-- </div> -->
+      <div class="inventory">
+        <div class="inventory-full">
+          <div class="inventory-top-row"></div>
+          <div class="inventory-full-col">
+            <div class="inventory-slot">
+              <div class="flashlight-in-inventory"
+                title="Ваш верный фонарик всегда с вами.&#10;Главное не заглядывайтеь на его форму,&#10;а используйте его по назначению...">
+              </div>
+            </div>
+            <div class="inventory-slot"></div>
+            <!-- <div class="inventory-slot"></div> -->
+            <!-- <div class="inventory-slot"></div> -->
+          </div>
+        </div>
+      </div>
+    </menu>
+    <div class="content">
+      <div class="wrapperForCanvas">
+        <canvas id="canvas" tabindex="-1"></canvas>
+      </div>
+    </div>
+
+    <div class="help glass-card hideme">
+      <h2>Об игре</h2>
+      <p>Вы проснулись в очень странном лесу, полном опасных монстров...
+        Наверно лучше скорее покинуть это страшное место и может даже кого-то спасти по пути,
+        но тут уж берите <i>ответственность</i> по своим <i>силам</i>!
+        Подсказка: с востока слышится то ли гудок поезда, то ли сигнал автомобиля...</p>
+      <h2>Управление</h2>
+      <ul>
+        <li>Движение: <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></li>
+        <li>Поворот: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></li>
+        <li>Позвать громко: <kbd>Q</kbd></li>
+        <li>Фонарик: <kbd>E</kbd></li>
+        <li>Взять в группу: <kbd>X</kbd></li>
+        <li>Показать группу: левый <kbd>Shift</kbd></li>
+      </ul>
+      <h2>Игровой процесс и механики</h2>
+      <p>Игрок может двигаться по направлениям N,S,W,E. Спереди игрока — его поле зрения в которое попадают монстры
+        (заметны по красным глазам). Монстров не видно на карте, если они вне поля зрения, за спиной игрока. Кстати,
+        переднее поле зрения тоже не бесконечно.</p>
+      <p>Игрок может спасти встреченного человека приняв в отряд, либо исключить его из отряда путем клика мышкой на
+        аватарку человека в списке слева
+      </p>
+      <p>В инвентаре только фонарь, берегите его! Систему лута доделать не успел, не пытайтесь перетаскивать что-то в
+        карманы.</p>
+      <p>Монстры вселяют УЖАС в игрока и людей, если люди видят монстра или даже его УЖАСающие красные глаза в темноте,
+        это заметно по полоске УЖАС на отрывке из блокна слева. Когда полоска УЖАСА заполнена, человек сходит с ума и
+        начинает дико орать.</p>
+      <p>Монстры реагируют на шум (показан расходящимися кругами) и отправляются к его источнику, если услышат. Не
+        шумите рядом с ними.</p>
+      <h2>Благодарности</h2>
+      <ul>
+        <li>Тебе, няша!</li>
+        <li><a href="https://chat.qwen.ai/">Qwen за тайлы и арты</a></li>
+        <li><a href="https://freesound.org/people/BerduSmith/sounds/335396/">Freesound за звук шагов</a></li>
+        <li><a href="https://mubert.com/">За шикарный саундтрек</a></li>
+        <li>Себе за код и UI</li>
+      </ul>
+      <kbd style="position: absolute; top:0.5rem; right: 0.5rem;" onclick="showHELP()">Esc</kbd>
+    </div>
+    <div class="settings-new-game glass-card hideme">
+      <h2>Настройки</h2>
+      <div class="settings-new-game-wrapper">
+        <div class="setting-for-smth setting-for-player-name"
+          title="Если полностью стереть имя, появится новое.&#10;Чтобы вписать своё имя, оставьте одну букву старого, а в конце сотрите её.">
+          <label for="name-settings-player">Имя игрока:</label>
+          <input type="text" id="name-settings-player" name="name-settings-player">
+        </div>
+        <div class="setting-for-smth">
+          <label for="map-settings-cols">Длина карты (↔):</label>
+          <input type="number" min="2" step="1" id="map-settings-cols" name="map-settings-cols">
+          <span>клеток</span>
+        </div>
+        <div class="setting-for-smth">
+          <label for="map-settings-rows">Ширина карты (↕):</label>
+          <input type="number" min="1" step="1" id="map-settings-rows" name="map-settings-rows">
+          <span>клеток</span>
+        </div>
+        <div class="setting-for-smth">
+          <label for="map-settings-cell-in-px">Размер клетки:</label>
+          <input type="number" min="30" max="60" step="1" id="map-settings-cell-in-px" name="map-settings-cell-in-px">
+          <span>пикселей (до 60)</span>
+        </div>
+        <div class="setting-for-smth">
+          <label for="map-settings-walls">Преград:</label>
+          <input type="number" min="0" max="50" step="1" id="map-settings-walls" name="map-settings-walls">
+          <span>% карты (до 50%)</span>
+        </div>
+        <div class="setting-for-smth">
+          <label for="spawn-settings-monsters">Монстров:</label>
+          <input type="number" min="0" step="1" max="30" id="spawn-settings-monsters" name="spawn-settings-monsters">
+          <span>(до 30)</span>
+        </div>
+        <div class="setting-for-smth">
+          <label for="spawn-settings-humans">Людей:</label>
+          <input type="number" min="0" step="1" max="7" id="spawn-settings-humans" name="spawn-settings-humans">
+          <span>(до 7)</span>
+        </div>
+        <div class="setting-for-smth">
+          <label for="speed-settings-player">Скорость игрока: </label>
+          <input type="number" min="250" step="20" max="1000" id="speed-settings-player" name="speed-settings-player"
+            title="За сколько миллисекунд игрок пройдет клетку">
+          <span>(250 — 1000)</span>
+        </div>
+        <div class="setting-for-smth">
+          <label for="speed-settings-monsters">Скорость монстров: </label>
+          <input type="number" min="500" step="20" max="3000" id="speed-settings-monsters"
+            name="speed-settings-monsters" title="За сколько миллисекунд монстр пройдет клетку">
+          <span>(500 — 3000)</span>
+        </div>
+        <div class="setting-for-smth">
+          <label for="stress-settings">Пугливость: </label>
+          <input type="number" min="1" step="1" max="100" id="stress-settings" name="stress-settings"
+            title="Чем персонаж пугливее, тем быстрее сходит с ума от УЖАСА">
+          <span>(до 100)</span>
+        </div>
+        <div class="setting-for-smth">
+          <label for="fps-settings-frameskip">FPS, пропуск кадров: </label>
+          <input type="number" min="0" step="1" max="15" id="fps-settings-frameskip" name="fps-settings-frameskip"
+            title="Настройка FPS. Сколько пропускать фреймов перед рендерингом одного фрейма.&#10;Меньше значение, плавнее рендеринг!">
+          <span>кадров</span>
+        </div>
+        <!-- <span>Примечание: <i>карта не может быть больше экрана, можно уменьшить количество клеток или их размер.</i></span> -->
+      </div>
+      <kbd style="position: absolute; top:0.5rem; right: 0.5rem;" onclick="settings()">Esc</kbd>
+    </div>
+  </div>
+  <div class="outro bad hideme"></div>
+  <div class="outro good  hideme"></div><!-- render steps -->
+  <div class="vfx"></div>
+  <div class="gotogame glass-card gotogame-show-anim">Нажмите <kbd>Space</kbd> когда будете готовы</div>
+  <div class="ui-msg-modal glass-card hideme">
+    <p></p>
+    <p class="press-space-to-continue">Нажмите <kbd>Space</kbd> когда будете готовы</p>
+  </div>
+  <script src="scripts/utils.js"></script>
+  <script src="scripts/init.js"></script>
+  <script src="scripts/audio.js"></script>
+  <script src="scripts/map.js"></script>
+  <script src="scripts/monsters.js"></script>
+  <script src="scripts/humans.js"></script>
+  <script src="scripts/main.js"></script>
+</body>
+
+</html>
