@@ -384,8 +384,10 @@ function loop() {
 }
 window.addEventListener("keyup", e => {
   if (e.code === "ShiftLeft") {
-    document.querySelector(".squad-full").style.zIndex = "unset";
-    document.querySelector(".squad").style.overflow = "hidden"
+    // document.querySelector(".squad-full").style.zIndex = "unset";
+    document.querySelector(".squad-full").removeAttribute('style');
+    // document.querySelector(".squad").style.overflow = "hidden"
+    document.querySelector(".squad").removeAttribute('style')
   }
 });
 let globalTimerForPlayer = null;
