@@ -23,9 +23,18 @@ let settingsSpeedPlayerHTML = settingsHTML.querySelector("#speed-settings-player
 let settingsSpeedMonstersHTML = settingsHTML.querySelector("#speed-settings-monsters");
 let settingsStressSpeedForPersonHTML = settingsHTML.querySelector("#stress-settings");
 let settingsFPSSkipFramesHTML = settingsHTML.querySelector('#fps-settings-frameskip');
+let settingsStressReductionHTML = settingsHTML.querySelector('#stress-settings-reduction');
 let helpHTML = document.querySelector(".help");
 let uiMsgModalHTML = document.querySelector(".ui-msg-modal");
 let squadColumnHTML = document.querySelector(".squad-full-col");
+
+settingsStressReductionHTML.addEventListener("input", event => {
+  let isStressReduction = null;
+  if (event.target.checked) isStressReduction = true;
+  else isStressReduction = false;
+  dataFromSettings.isStressReduction = isStressReduction
+  settingsStressReductionHTML.checked = isStressReduction
+})
 settingsFPSSkipFramesHTML.addEventListener("input", event => {
   let framesToSkip = null;
   if (event.target.value.trim() === "")
@@ -175,6 +184,7 @@ function updateSettingsUIByData() {
   settingsSpeedMonstersHTML.value = dataFromSettings.speedMonsters;
   settingsStressSpeedForPersonHTML.value = dataFromSettings.stressIncreaser
   settingsFPSSkipFramesHTML.value = dataFromSettings.fpsSkip;
+  settingsStressReductionHTML.checked = dataFromSettings.isStressReduction;
 }
 function createPlayer() {
   return {
@@ -678,6 +688,14 @@ function main() {
   isGame = true;
   closeHELP();
   closeSettings();
+  if (uiMsgModalHTML.classList.contains("outro-a")) {
+    uiMsgModalHTML.classList.remove("global-show-anim-1000");
+    uiMsgModalHTML.classList.add("global-hide-anim-1000");
+    setTimeout(() => {
+      uiMsgModalHTML.classList.add("hideme");
+      uiMsgModalHTML.classList.remove("outro-a")
+    }, 990)
+  }
   setupMapFromSettings();
   updateSettingsUIByData();
   setupCanvas();

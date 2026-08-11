@@ -11,7 +11,8 @@ const dataFromSettings = {
     speedPlayer: 333,
     speedMonsters: 1e3,
     stressIncreaser: 15,
-    fpsSkip: 0
+    fpsSkip: 0,
+    isStressReduction: true
 };
 dataFromSettings.rows = Math.floor((window.innerHeight - 60) / dataFromSettings.tileSize)
 dataFromSettings.cols = Math.floor(window.innerWidth / dataFromSettings.tileSize)
