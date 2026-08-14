@@ -37,7 +37,7 @@ function drawMonsters(player, cb1, cb2) {
               player.group.forEach(id => {
                 let hmn = humans.find(a => a.id === id);
                 if (hmn)
-                  hmn.stress += dataFromSettings.stressIncreaser / 2 * 1.5;
+                  hmn.stress += dataFromSettings.stressIncreaser / 2 * 2;
                 if (hmn && hmn.stress >= 100) {
                   cb2(hmn.col * forestMap.tileSize + forestMap.tileSize / 4, hmn.row * forestMap.tileSize + forestMap.tileSize / 4);
                   notifyMonstersAboutNoise({
@@ -61,6 +61,7 @@ function drawMonsters(player, cb1, cb2) {
                 let hmn = humans.find(a => a.id === id);
                 if (hmn)
                   hmn.stress -= dataFromSettings.stressIncreaser / 10 * 0.5;
+                if (hmn.stress < 0) hmn.stress = 0
                 if (hmn && hmn.stress >= 100) {
                   cb2(hmn.col * forestMap.tileSize + forestMap.tileSize / 4, hmn.row * forestMap.tileSize + forestMap.tileSize / 4);
                   notifyMonstersAboutNoise({
@@ -72,6 +73,7 @@ function drawMonsters(player, cb1, cb2) {
               })
             }
             player.stress -= dataFromSettings.stressIncreaser / 10 * 0.5;
+            if (player.stress < 0) player.stress = 0
             cb1();
             globalTimerForStressIncrease = null
           }, 1e3)
@@ -86,7 +88,7 @@ function drawMonsters(player, cb1, cb2) {
               player.group.forEach(id => {
                 let hmn = humans.find(a => a.id === id);
                 if (hmn)
-                  hmn.stress += dataFromSettings.stressIncreaser / 10 * 1.5;
+                  hmn.stress += dataFromSettings.stressIncreaser / 10 * 2;
                 if (hmn && hmn.stress >= 100) {
                   cb2(hmn.col * forestMap.tileSize + forestMap.tileSize / 4, hmn.row * forestMap.tileSize + forestMap.tileSize / 4);
                   notifyMonstersAboutNoise({
@@ -110,6 +112,7 @@ function drawMonsters(player, cb1, cb2) {
                 let hmn = humans.find(a => a.id === id);
                 if (hmn)
                   hmn.stress -= dataFromSettings.stressIncreaser / 10 * 0.5;
+                  if (hmn.stress < 0) hmn.stress = 0
                 if (hmn && hmn.stress >= 100) {
                   cb2(hmn.col * forestMap.tileSize + forestMap.tileSize / 4, hmn.row * forestMap.tileSize + forestMap.tileSize / 4);
                   notifyMonstersAboutNoise({
@@ -121,6 +124,7 @@ function drawMonsters(player, cb1, cb2) {
               })
             }
             player.stress -= dataFromSettings.stressIncreaser / 10 * 0.5;
+            if (player.stress < 0) player.stress = 0
             cb1();
             globalTimerForStressIncrease = null
           }, 1e3)
