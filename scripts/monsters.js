@@ -24,6 +24,7 @@ function generateMonsters() {
   }
 }
 let globalTimerForStressIncrease = null;
+let monstersQuantityInPlayerSight = 0;
 function drawMonsters(player, cb1, cb2) {
   if (monsters.length === 0)
     return;
@@ -31,106 +32,68 @@ function drawMonsters(player, cb1, cb2) {
     if (forestMap.grid[monster.row][monster.col].isLight || forestMap.grid[monster.row][monster.col].isSight) {
       if (checkIfMonsterInPlayerSight(monster, player)) {
         ctx.drawImage(monsterImage.object, monster.col * forestMap.tileSize, monster.row * forestMap.tileSize, forestMap.tileSize, forestMap.tileSize);
-        if (globalTimerForStressIncrease === null) {
-          globalTimerForStressIncrease = setTimeout(() => {
-            if (player.group.length > 0) {
-              player.group.forEach(id => {
-                let hmn = humans.find(a => a.id === id);
-                if (hmn)
-                  hmn.stress += dataFromSettings.stressIncreaser / 2 * 2;
-                if (hmn && hmn.stress >= 100) {
-                  cb2(hmn.col * forestMap.tileSize + forestMap.tileSize / 4, hmn.row * forestMap.tileSize + forestMap.tileSize / 4);
-                  notifyMonstersAboutNoise({
-                    col: hmn.col,
-                    row: hmn.row,
-                    radius: player.radiusScream
-                  })
-                }
-              })
-            }
-            player.stress += dataFromSettings.stressIncreaser / 2;
-            cb1();
-            globalTimerForStressIncrease = null
-          }, 1e3)
-        }
-      } else if (dataFromSettings.isStressReduction) {
-        if (globalTimerForStressIncrease === null) {
-          globalTimerForStressIncrease = setTimeout(() => {
-            if (player.group.length > 0) {
-              player.group.forEach(id => {
-                let hmn = humans.find(a => a.id === id);
-                if (hmn)
-                  hmn.stress -= dataFromSettings.stressIncreaser / 10 * 0.5;
-                if (hmn.stress < 0) hmn.stress = 0
-                if (hmn && hmn.stress >= 100) {
-                  cb2(hmn.col * forestMap.tileSize + forestMap.tileSize / 4, hmn.row * forestMap.tileSize + forestMap.tileSize / 4);
-                  notifyMonstersAboutNoise({
-                    col: hmn.col,
-                    row: hmn.row,
-                    radius: player.radiusScream
-                  })
-                }
-              })
-            }
-            player.stress -= dataFromSettings.stressIncreaser / 10 * 0.5;
-            if (player.stress < 0) player.stress = 0
-            cb1();
-            globalTimerForStressIncrease = null
-          }, 1e3)
-        }
+        monstersQuantityInPlayerSight++
+      } else {
+        monstersQuantityInPlayerSight--
+        if (monstersQuantityInPlayerSight < 0) monstersQuantityInPlayerSight = 0
       }
     } else if (forestMap.grid[monster.row][monster.col].isFog || forestMap.grid[monster.row][monster.col].isVisited) {
       if (checkIfMonsterInPlayerSight(monster, player)) {
         ctx.drawImage(monsterImage.objectEyes, monster.col * forestMap.tileSize, monster.row * forestMap.tileSize, forestMap.tileSize, forestMap.tileSize);
-        if (globalTimerForStressIncrease === null) {
-          globalTimerForStressIncrease = setTimeout(() => {
-            if (player.group.length > 0) {
-              player.group.forEach(id => {
-                let hmn = humans.find(a => a.id === id);
-                if (hmn)
-                  hmn.stress += dataFromSettings.stressIncreaser / 10 * 2;
-                if (hmn && hmn.stress >= 100) {
-                  cb2(hmn.col * forestMap.tileSize + forestMap.tileSize / 4, hmn.row * forestMap.tileSize + forestMap.tileSize / 4);
-                  notifyMonstersAboutNoise({
-                    col: hmn.col,
-                    row: hmn.row,
-                    radius: player.radiusScream
-                  })
-                }
-              })
-            }
-            player.stress += dataFromSettings.stressIncreaser / 10;
-            cb1();
-            globalTimerForStressIncrease = null
-          }, 1e3)
-        }
-      } else if (dataFromSettings.isStressReduction) {
-        if (globalTimerForStressIncrease === null) {
-          globalTimerForStressIncrease = setTimeout(() => {
-            if (player.group.length > 0) {
-              player.group.forEach(id => {
-                let hmn = humans.find(a => a.id === id);
-                if (hmn)
-                  hmn.stress -= dataFromSettings.stressIncreaser / 10 * 0.5;
-                  if (hmn.stress < 0) hmn.stress = 0
-                if (hmn && hmn.stress >= 100) {
-                  cb2(hmn.col * forestMap.tileSize + forestMap.tileSize / 4, hmn.row * forestMap.tileSize + forestMap.tileSize / 4);
-                  notifyMonstersAboutNoise({
-                    col: hmn.col,
-                    row: hmn.row,
-                    radius: player.radiusScream
-                  })
-                }
-              })
-            }
-            player.stress -= dataFromSettings.stressIncreaser / 10 * 0.5;
-            if (player.stress < 0) player.stress = 0
-            cb1();
-            globalTimerForStressIncrease = null
-          }, 1e3)
-        }
+        monstersQuantityInPlayerSight++;
+      } else {
+        monstersQuantityInPlayerSight--
+        if (monstersQuantityInPlayerSight < 0) monstersQuantityInPlayerSight = 0
       }
     }
+    if (globalTimerForStressIncrease === null) {
+      globalTimerForStressIncrease = setTimeout(() => {
+        if (monstersQuantityInPlayerSight > 0) {
+          if (player.group.length > 0) {
+            player.group.forEach(id => {
+              let hmn = humans.find(a => a.id === id);
+              if (hmn)
+                hmn.stress += dataFromSettings.stressIncreaser / 10 * 2;
+              if (hmn && hmn.stress >= 100) {
+                cb2(hmn.col * forestMap.tileSize + forestMap.tileSize / 4, hmn.row * forestMap.tileSize + forestMap.tileSize / 4);
+                notifyMonstersAboutNoise({
+                  col: hmn.col,
+                  row: hmn.row,
+                  radius: player.radiusScream
+                })
+              }
+            })
+          }
+          player.stress += dataFromSettings.stressIncreaser / 10;
+          cb1();
+          globalTimerForStressIncrease = null
+          monstersQuantityInPlayerSight = 0
+        }
+        else if (dataFromSettings.isStressReduction) {
+          if (player.group.length > 0) {
+            player.group.forEach(id => {
+              let hmn = humans.find(a => a.id === id);
+              if (hmn)
+                hmn.stress -= dataFromSettings.stressIncreaser / 10 * 0.5;
+              if (hmn && hmn.stress < 0) hmn.stress = 0
+              if (hmn && hmn.stress >= 100) {
+                cb2(hmn.col * forestMap.tileSize + forestMap.tileSize / 4, hmn.row * forestMap.tileSize + forestMap.tileSize / 4);
+                notifyMonstersAboutNoise({
+                  col: hmn.col,
+                  row: hmn.row,
+                  radius: player.radiusScream
+                })
+              }
+            })
+          }
+          player.stress -= dataFromSettings.stressIncreaser / 10 * 0.5;
+          if (player.stress < 0) player.stress = 0
+          cb1();
+          globalTimerForStressIncrease = null
+        }
+      }, 1e3)
+    }
+
   })
 }
 function checkIfMonsterInPlayerSight(monster, player) {
