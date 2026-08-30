@@ -1,11 +1,11 @@
 const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
 const dataFromSettings = {
-    cols: 42,
-    rows: 22,
+    cols: 20,
+    rows: 10,
     tileSize: 30,
     walls: 40,
-    monsters: 20,
+    monsters: 2, // 20
     humans: 7,
     playerName: "Семён",
     speedPlayer: 333,
@@ -14,8 +14,8 @@ const dataFromSettings = {
     fpsSkip: 0,
     isStressReduction: true
 };
-dataFromSettings.rows = Math.floor((window.innerHeight - 60) / dataFromSettings.tileSize)
-dataFromSettings.cols = Math.floor(window.innerWidth / dataFromSettings.tileSize)
+// dataFromSettings.rows = Math.floor((window.innerHeight - 60) / dataFromSettings.tileSize)
+// dataFromSettings.cols = Math.floor(window.innerWidth / dataFromSettings.tileSize)
 const gameState = {
     screams: []
 };
